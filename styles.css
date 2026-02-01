@@ -1,0 +1,110 @@
+:root {
+    --bg-color: #2c3e50;
+    --display-bg: #34495e;
+    --number-color: #ecf0f1;
+    --operator-color: #e67e22;
+    --clear-color: #c0392b;
+    --equals-color: #27ae60;
+    --font: 'Arial', sans-serif;
+}
+
+body {
+    background-color: #f1f2f6;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    margin: 0;
+    font-family: var(--font);
+}
+
+#calculator {
+    width: 300px;
+    background-color: var(--bg-color);
+    border-radius: 10px;
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.5);
+    padding: 15px;
+}
+
+#display-container {
+    background-color: var(--display-bg);
+    color: var(--number-color);
+    padding: 10px;
+    border-radius: 5px;
+    margin-bottom: 10px;
+    text-align: right;
+    overflow: hidden;
+}
+
+#formula-display {
+    font-size: 0.9em;
+    height: 1.2em;
+    opacity: 0.7;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+#display {
+    font-size: 2.5em;
+    height: 1.5em;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: clip;
+}
+
+#keypad {
+    display: grid;
+    /* 4 columns: 7, 8, 9, - */
+    grid-template-columns: repeat(4, 1fr);
+    /* 5 rows: clear, div, mult | 7, 8, 9, sub | 4, 5, 6, add | 1, 2, 3, = | 0, 0, ., = */
+    gap: 10px;
+}
+
+button {
+    padding: 15px 0;
+    border: none;
+    border-radius: 5px;
+    font-size: 1.2em;
+    cursor: pointer;
+    transition: background-color 0.1s;
+    color: var(--number-color);
+    background-color: #3f5873;
+    outline: none;
+}
+
+button:hover {
+    filter: brightness(1.2);
+}
+
+.number, .decimal {
+    background-color: #4a6582;
+}
+
+.operator {
+    background-color: var(--operator-color);
+}
+
+.clear {
+    background-color: var(--clear-color);
+}
+
+.equals {
+    background-color: var(--equals-color);
+    /* US #1 layout adjustment to span two rows */
+    grid-row: span 2; 
+}
+
+/* Custom layout for jumbo buttons */
+.jumbo {
+    /* US #2, #5 layout adjustment to span two columns */
+    grid-column: span 2;
+}
+
+/* Specific button layout adjustments */
+#zero {
+    grid-column: span 2;
+}
+#clear {
+    grid-column: span 2;
+}
